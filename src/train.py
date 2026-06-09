@@ -5,10 +5,11 @@ import joblib
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.linear_model import Lasso, LinearRegression, Ridge
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+from evaluate import calculate_metrics
 
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
@@ -81,22 +82,13 @@ def main():
         pipeline.fit(X_train, y_train)
 
         y_pred = pipeline.predict(X_test)
-        mse = mean_squared_error(y_test, y_pred)
-        r2 = r2_score(y_test, y_pred)
-        mae = mean_absolute_error(y_test, y_pred)
-
-        results[name] = {
-            "MSE": float(mse),
-            "RMSE": float(mse**0.5),
-            "R2": float(r2),
-            "MAE": float(mae),
-        }
+        results[name] = calculate_metrics(y_test, y_pred)
 
         model_path = MODELS_DIR / f"{name.replace(' ', '_').lower()}.joblib"
         joblib.dump(pipeline, model_path)
 
-        if r2 > best_r2:
-            best_r2 = r2
+        if results[name]["R2"] > best_r2:
+            best_r2 = results[name]["R2"]
             best_model_name = name
             joblib.dump(pipeline, MODELS_DIR / "best_model.joblib")
 
