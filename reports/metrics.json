@@ -1,0 +1,36 @@
+{
+  "target_column": "Price",
+  "numeric_features": [
+    "Year",
+    "Engine Size",
+    "Mileage"
+  ],
+  "categorical_features": [
+    "Brand",
+    "Fuel Type",
+    "Transmission",
+    "Condition",
+    "Model"
+  ],
+  "best_model": "Lasso Regression",
+  "results": {
+    "Linear Regression": {
+      "MSE": 772529400.9039493,
+      "RMSE": 27794.413123934624,
+      "R2": -0.019768995768102426,
+      "MAE": 23877.14311881307
+    },
+    "Ridge Regression": {
+      "MSE": 772213176.4151781,
+      "RMSE": 27788.72390764243,
+      "R2": -0.019351567086457466,
+      "MAE": 23873.856692598307
+    },
+    "Lasso Regression": {
+      "MSE": 764616182.7515149,
+      "RMSE": 27651.69403041186,
+      "R2": -0.0093232385980071,
+      "MAE": 23829.110855199637
+    }
+  }
+}
